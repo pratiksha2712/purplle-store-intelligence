@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: store-intelligence-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - api_data:/app/data
+      - ./configs:/app/configs:ro
+      - ./logs:/app/logs
+    environment:
+      - DB_PATH=/app/data/store_intelligence.db
+      - POS_CSV_PATH=/app/configs/pos_transactions.csv
+      - STORE_LAYOUT_PATH=/app/configs/store_layout.json
+      - LOG_LEVEL=INFO
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  # Optional: run the detection pipeline against sample clips
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: store-intelligence-pipeline
+    profiles:
+      - pipeline
+    volumes:
+      - ./clips:/app/clips:ro
+      - ./configs:/app/configs:ro
+      - ./outputs:/app/outputs
+    environment:
+      - API_ENDPOINT=http://api:8000
+      - STORE_ID=STORE_BLR_002
+      - PYTHONUNBUFFERED=1
+    command: ["python", "pipeline/detect.py", "--clips-dir", "/app/clips", "--store-id", "STORE_BLR_002", "--api-url", "http://api:8000"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  api_data:

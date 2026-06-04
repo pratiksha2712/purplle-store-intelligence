@@ -1,0 +1,114 @@
+{
+  "store_id": "ST1008",
+  "store_code": "store_1076",
+  "open_hours": {"start": "10:00", "end": "22:00"},
+  "cameras": [
+    {
+      "camera_id": "CAM_ENTRY_01",
+      "type": "entry_exit",
+      "description": "Entry/exit threshold camera",
+      "entry_line": {"x1": 0.1, "y1": 0.5, "x2": 0.9, "y2": 0.5},
+      "inbound_direction": "top_to_bottom"
+    },
+    {
+      "camera_id": "CAM_FLOOR_02",
+      "type": "main_floor",
+      "description": "Main floor zone coverage (this is the provided CAM_2_-_zone.mp4)",
+      "covers_zones": ["FOH", "MAKEUP_UNIT", "FRAGRANCE", "NAIL_FOUNDATION"]
+    },
+    {
+      "camera_id": "CAM_BILLING_03",
+      "type": "billing",
+      "description": "Billing counter area",
+      "covers_zones": ["BILLING_COUNTER", "BILLING_QUEUE_AREA"]
+    }
+  ],
+  "zones": [
+    {
+      "zone_id": "PURPLLE_ST1008_Z01",
+      "zone_name": "FOH",
+      "zone_type": "FLOOR",
+      "sku_zone": "GENERAL",
+      "is_revenue_zone": false,
+      "camera_id": "CAM_FLOOR_02",
+      "polygon_norm": [[0.15, 0.15], [0.75, 0.15], [0.75, 0.85], [0.15, 0.85]]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z02",
+      "zone_name": "TOP_SHELF_LEFT",
+      "zone_type": "SHELF",
+      "sku_zone": "SKINCARE",
+      "is_revenue_zone": true,
+      "camera_id": "CAM_FLOOR_02",
+      "polygon_norm": [[0.05, 0.02], [0.45, 0.02], [0.45, 0.18], [0.05, 0.18]],
+      "brands": ["Salmon", "TFS", "Minimalis"]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z03",
+      "zone_name": "TOP_SHELF_RIGHT",
+      "zone_type": "SHELF",
+      "sku_zone": "SKINCARE",
+      "is_revenue_zone": true,
+      "camera_id": "CAM_FLOOR_02",
+      "polygon_norm": [[0.55, 0.02], [0.95, 0.02], [0.95, 0.18], [0.55, 0.18]],
+      "brands": ["Aqualogi", "Foxtal", "JC"]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z04",
+      "zone_name": "BOTTOM_SHELF_LEFT",
+      "zone_type": "SHELF",
+      "sku_zone": "FACE",
+      "is_revenue_zone": true,
+      "camera_id": "CAM_FLOOR_02",
+      "polygon_norm": [[0.05, 0.80], [0.50, 0.80], [0.50, 0.98], [0.05, 0.98]],
+      "brands": ["Faces Canada", "Mars+Nybae"]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z05",
+      "zone_name": "BOTTOM_SHELF_RIGHT",
+      "zone_type": "SHELF",
+      "sku_zone": "COLOUR_COSMETICS",
+      "is_revenue_zone": true,
+      "camera_id": "CAM_FLOOR_02",
+      "polygon_norm": [[0.55, 0.80], [0.95, 0.80], [0.95, 0.98], [0.55, 0.98]],
+      "brands": ["Mens", "Loreal", "Beauty"]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z06",
+      "zone_name": "MAKEUP_UNIT",
+      "zone_type": "DISPLAY",
+      "sku_zone": "MAKEUP",
+      "is_revenue_zone": true,
+      "camera_id": "CAM_FLOOR_02",
+      "polygon_norm": [[0.42, 0.30], [0.65, 0.30], [0.65, 0.70], [0.42, 0.70]]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z07",
+      "zone_name": "FRAGRANCE_NAIL",
+      "zone_type": "SHELF",
+      "sku_zone": "FRAGRANCE",
+      "is_revenue_zone": true,
+      "camera_id": "CAM_FLOOR_02",
+      "polygon_norm": [[0.20, 0.25], [0.38, 0.25], [0.38, 0.75], [0.20, 0.75]],
+      "brands": ["Fragrance", "Nail Unit", "Foundation"]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z_BILLING_01",
+      "zone_name": "BILLING_COUNTER",
+      "zone_type": "BILLING",
+      "sku_zone": null,
+      "is_revenue_zone": true,
+      "camera_id": "CAM_BILLING_03",
+      "polygon_norm": [[0.70, 0.10], [0.95, 0.10], [0.95, 0.60], [0.70, 0.60]]
+    },
+    {
+      "zone_id": "PURPLLE_ST1008_Z_BILLING_QUEUE",
+      "zone_name": "BILLING_QUEUE_AREA",
+      "zone_type": "BILLING_QUEUE",
+      "sku_zone": null,
+      "is_revenue_zone": false,
+      "camera_id": "CAM_BILLING_03",
+      "polygon_norm": [[0.50, 0.10], [0.70, 0.10], [0.70, 0.80], [0.50, 0.80]]
+    }
+  ]
+}
